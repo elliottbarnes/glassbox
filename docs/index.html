@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-eb-mode="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,16 +8,23 @@
   <title>Glassbox — a compiler you can look inside</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23101216'/%3E%3Cpath d='M16 22 32 13 48 22v20L32 51 16 42ZM16 22l16 10 16-10M32 32v19' fill='none' stroke='%23c6b3ff' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="portfolio-system.css">
 </head>
-<body>
-  <header class="header shell">
-    <a class="brand" href="./" aria-label="Glassbox home"><svg width="30" height="34" viewBox="0 0 32 36" aria-hidden="true"><path d="M2 9 16 1 30 9v17L16 34 2 26ZM2 9l14 9 14-9M16 18v16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>glassbox</span></a>
-    <div class="header-right"><span class="eyebrow desktop-only">A COMPILER WORKSHOP</span><a href="#under-the-hood">How it works <span aria-hidden="true">↘</span></a><a href="https://github.com/elliottbarnes/glassbox" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></div>
+<body class="eb-page">
+  <header class="eb-mast">
+    <div class="eb-identity">
+      <a href="https://elliottbarnes.ca/#glassbox" aria-label="Elliott Barnes portfolio, Glassbox project"><span class="eb-mark" aria-hidden="true">EB</span>Portfolio</a>
+      <span class="eb-name">Glassbox</span>
+    </div>
+    <nav aria-label="Project links">
+      <a href="#under-the-hood">How it works</a>
+      <a href="https://github.com/elliottbarnes/glassbox">Source <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
   <main class="shell">
     <section class="hero" aria-labelledby="heading">
-      <div><div class="eyebrow intro"><span class="dot"></span> SOURCE IN. UNDERSTANDING OUT.</div><h1 id="heading">A small language.<br>A <em>real</em> compiler.</h1><p>Follow your code from its first token to running WebAssembly. Open the box. See what changes, and why.</p></div>
-      <div class="hero-note"><span class="note-symbol" aria-hidden="true">{ → }</span><span>Written from scratch.</span><p>Typed functions, loops, optimizations, and a binary backend. Every result below comes from your code.</p><div class="tags"><span>i32 + bool</span><span>Zero dependencies</span></div></div>
+      <div><h1 class="eb-title" id="heading">Inside a <em>compiler.</em></h1><p>Edit a function, compile it to WebAssembly, and compare the result before and after optimization.</p></div>
+      <div class="hero-note"><span>Try the first example</span><p>Compile the program and open Optimized to see why one branch disappears while the answer stays 42.</p></div>
     </section>
 
     <section class="workshop" aria-label="Interactive compiler workshop">
@@ -40,7 +47,7 @@
 
     <section class="changes-section" aria-labelledby="changes-heading"><div class="section-label"><h2 id="changes-heading">The transformation log</h2><span id="change-count">0 changes</span></div><div id="changes" class="changes"><p>Compile a program to inspect its transformations.</p></div><p class="fine-print">Click a transformation to select its source. Module size includes execution-budget instrumentation; smaller code does not necessarily run faster.</p></section>
 
-    <section id="under-the-hood" class="explanation" aria-labelledby="architecture-heading"><div><span class="eyebrow">UNDER THE HOOD</span><h2 id="architecture-heading">No magic.<br>Just a pipeline.</h2><p>A real lexer, parser, type checker, structured intermediate representation, optimizer, and WebAssembly binary encoder. The browser validates and executes the generated module.</p><a class="inline-link" href="https://github.com/elliottbarnes/glassbox#architecture" target="_blank" rel="noopener">Read the architecture <span aria-hidden="true">↗</span></a></div><ol class="pipeline"><li><span>01</span><div><h3>Give source a shape</h3><p>Tokens become a syntax tree. Names resolve to numbered slots. Types are checked before execution.</p></div></li><li><span>02</span><div><h3>Remove unnecessary work</h3><p>Fold constant expressions and remove unreachable branches while preserving overflow, traps, and short-circuit behavior.</p></div></li><li><span>03</span><div><h3>Emit actual machine-readable code</h3><p>Encode a WebAssembly module directly, then compare its answer with an independent execution path.</p></div></li></ol></section>
+    <section id="under-the-hood" class="explanation" aria-labelledby="architecture-heading"><div><span class="eyebrow">UNDER THE HOOD</span><h2 id="architecture-heading">The compiler pipeline</h2><p>A real lexer, parser, type checker, structured intermediate representation, optimizer, and WebAssembly binary encoder. The browser validates and executes the generated module.</p><a class="inline-link" href="https://github.com/elliottbarnes/glassbox#architecture" target="_blank" rel="noopener">Read the architecture <span aria-hidden="true">↗</span></a></div><ol class="pipeline"><li><span>01</span><div><h3>Give source a shape</h3><p>Tokens become a syntax tree. Names resolve to numbered slots. Types are checked before execution.</p></div></li><li><span>02</span><div><h3>Remove unnecessary work</h3><p>Fold constant expressions and remove unreachable branches while preserving overflow, traps, and short-circuit behavior.</p></div></li><li><span>03</span><div><h3>Emit actual machine-readable code</h3><p>Encode a WebAssembly module directly, then compare its answer with an independent execution path.</p></div></li></ol></section>
     <details class="language-guide"><summary>The language, its limits, and execution safety <span aria-hidden="true">+</span></summary><div class="guide-content"><div><h3>Small by design</h3><p>Use <code>fn</code>, <code>let</code>, <code>return</code>, <code>if / else</code>, and <code>while</code>. Every variable, parameter, and function result has type <code>i32</code> or <code>bool</code>. Locals are mutable. Arithmetic wraps to signed 32 bits; division by zero and signed division overflow trap. Boolean <code>&&</code> and <code>||</code> short-circuit.</p></div><div><h3>Explicit boundaries</h3><p>No strings, arrays, heap, imports, or I/O. Every function must visibly return on all paths. This uses structured IR, not SSA, and does not perform register allocation. The reference interpreter limits call depth to 128 in this demo; browser Wasm recursion limits can differ.</p></div><div><h3>A bounded experiment</h3><p>Each execution has 100,000 units of fuel: one per function entry and loop-condition check. Optimization can reduce fuel use, so exhaustion is a resource limit, not a claim of semantic disagreement. Work happens in a fresh Worker, terminated after three seconds. Source stays in this page and is not sent to a service.</p></div></div></details>
   </main>
   <footer class="shell footer"><span>GLASSBOX <span class="muted">/</span> A study in how code becomes computation.</span><a href="https://elliottbarnes.ca/">elliott <span aria-hidden="true">↗</span></a></footer>

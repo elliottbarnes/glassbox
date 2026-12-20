@@ -46,7 +46,7 @@
   display: inline-flex;
   align-items: center;
 }
-.eb-mast .eb-identity { gap: .65rem; }
+.eb-mast .eb-identity { gap: .65rem; flex-wrap: wrap; }
 .eb-mast nav { gap: .25rem 1.25rem; flex-wrap: wrap; }
 .eb-mast a {
   min-height: 44px;
@@ -71,7 +71,27 @@
   font: 600 .98rem/1 var(--eb-display);
   letter-spacing: -.07em;
 }
-.eb-name { color: var(--eb-muted); border-left: 1px solid var(--eb-rule); padding-left: .7rem; }
+.eb-name {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--eb-ink);
+  font-weight: 600;
+  border-left: 1px solid var(--eb-rule);
+  padding-left: .7rem;
+}
+.eb-stamp {
+  flex: none;
+  display: block;
+  image-rendering: pixelated;
+  border-radius: 17%;
+}
+.eb-name .eb-stamp { width: 1.65rem; height: 1.65rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .eb-stamp { transition: transform .18s ease-out; }
+  .eb-identity:hover .eb-stamp, .eb-identity:focus-within .eb-stamp,
+  .work-title:hover .eb-stamp, .work-title:focus-within .eb-stamp { transform: rotate(-8deg) scale(1.08); }
+}
 .eb-page h1.eb-title {
   font-family: var(--eb-display);
   font-weight: 400;
